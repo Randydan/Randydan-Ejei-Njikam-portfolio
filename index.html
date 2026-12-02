@@ -15,6 +15,7 @@
   />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/png" href="/assets/aistudio/Luxurious_Metallic_REN_Monogram_Logo_b083ddc2.png" />
 
   <!-- Typography: Montserrat (headings & body), JetBrains Mono (dates/numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -274,13 +275,25 @@
     }
 
     .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
       font-family: var(--font-serif);
-      font-size: 1.18rem;
-      font-weight: 600;
+      font-size: 1.12rem;
+      font-weight: 700;
       color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
-      letter-spacing: -0.01em;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo {
+      height: 62px;
+      width: auto;
+      object-fit: contain;
+      background: transparent;
+      display: block;
+      flex-shrink: 0;
     }
 
     .nav-links {
@@ -1174,7 +1187,16 @@
        ===================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
-      <a href="#intro" class="brand-mark">Randydan Njikam</a>
+      <a href="#intro" class="brand-mark" aria-label="Randydan Ejei Njikam — Home">
+        <img
+          src="/assets/aistudio/Luxurious_Metallic_REN_Monogram_Logo_b083ddc2.png"
+          alt="REN monogram logo"
+          class="brand-logo"
+          data-asset-logo
+          referrerpolicy="no-referrer"
+          onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='public/assets/aistudio/Luxurious_Metallic_REN_Monogram_Logo_b083ddc2.png';}else{this.style.display='none';}"
+        />
+      </a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
@@ -1814,6 +1836,9 @@
         });
         document.querySelectorAll('[data-asset-img]').forEach(function (img) {
           img.setAttribute('src', 'public/assets/aistudio/WhatsApp_Image_2026-12-02_at_11.16.44_a0cf9d95.jpeg');
+        });
+        document.querySelectorAll('[data-asset-logo]').forEach(function (img) {
+          img.setAttribute('src', 'public/assets/aistudio/Luxurious_Metallic_REN_Monogram_Logo_b083ddc2.png');
         });
       }
 
