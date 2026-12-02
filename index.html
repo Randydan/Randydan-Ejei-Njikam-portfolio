@@ -3,68 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Randydan Ejei Njikam | Software Engineer &amp; Data Systems Specialist</title>
+  <title>Randydan Ejei Njikam — Software Engineer &amp; Data Systems</title>
   <meta
     name="description"
     content="Portfolio of Randydan Ejei Njikam — Junior Software Engineer, Fullstack Developer, and Data Systems &amp; ODK Specialist based in Yaoundé, Cameroon."
   />
-  <meta property="og:title" content="Randydan Ejei Njikam | Software Engineer &amp; Data Systems Specialist" />
+  <meta property="og:title" content="Randydan Ejei Njikam — Software Engineer &amp; Data Systems" />
   <meta
     property="og:description"
-    content="Building digital tools for data, health, and humanitarian impact. Fullstack development, ODK, REDCap, and scalable data workflows."
+    content="Junior Software Engineer building fullstack web applications, SQL backends, and ODK / REDCap field data workflows."
   />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Google Fonts: Orbitron (display), Inter (body), JetBrains Mono (tabular metrics) -->
+  <!-- Editorial Typography: Fraunces (headings), Plus Jakarta Sans (body), JetBrains Mono (dates/numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Orbitron:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
   <style>
     /* =========================================================================
-       THEME VARIABLES — Edit these values to customize colors, fonts, or radii
+       THEME VARIABLES — Edit here to adjust palette or typography
        ========================================================================= */
     :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #0f1322;
-      --bg-surface: rgba(16, 21, 38, 0.72);
-      --bg-surface-hover: rgba(22, 29, 52, 0.88);
-      --bg-nav: rgba(10, 10, 15, 0.78);
+      --bg-page: #131312;
+      --bg-surface: #1b1b19;
+      --bg-surface-alt: #22221f;
+      --bg-header: rgba(19, 19, 18, 0.9);
 
-      --accent-cyan: #00f0ff;
-      --accent-violet: #8a2be2;
-      --accent-cyan-soft: rgba(0, 240, 255, 0.14);
-      --accent-violet-soft: rgba(138, 43, 226, 0.16);
+      --accent: #e09f3e;
+      --accent-hover: #ebb45f;
+      --accent-soft: rgba(224, 159, 62, 0.12);
 
-      --text-primary: #f1f5f9;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
+      --text-primary: #f2efe9;
+      --text-secondary: #c8c4bc;
+      --text-muted: #8f8b82;
 
-      --border-subtle: rgba(148, 163, 184, 0.16);
-      --border-glow: rgba(0, 240, 255, 0.34);
+      --border-hairline: rgba(242, 239, 233, 0.11);
+      --border-strong: rgba(242, 239, 233, 0.22);
 
-      --danger: #fb7185;
-      --success: #34d399;
+      --danger: #f87171;
+      --success: #4ade80;
 
-      --font-display: 'Orbitron', system-ui, -apple-system, sans-serif;
-      --font-body: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-
-      --container-max: 1180px;
-      --nav-height: 72px;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --container-max: 1100px;
+      --nav-height: 70px;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     /* =========================================================================
-       RESET & BASE TYPOGRAPHY
+       RESET & BASE
        ========================================================================= */
     *, *::before, *::after {
       box-sizing: border-box;
@@ -74,89 +70,30 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--nav-height) + 20px);
-      background-color: var(--bg-primary);
+      scroll-padding-top: calc(var(--nav-height) + 24px);
+      background-color: var(--bg-page);
       color: var(--text-primary);
     }
 
     body {
-      font-family: var(--font-body);
+      font-family: var(--font-sans);
       font-size: 16px;
-      line-height: 1.65;
-      letter-spacing: 0.01em;
-      background-color: var(--bg-primary);
+      line-height: 1.7;
+      background-color: var(--bg-page);
       color: var(--text-secondary);
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
-      position: relative;
+      overflow-x: hidden;
     }
 
-    /* Subtle futuristic grid & ambient radial aura */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -3;
-      background-image:
-        radial-gradient(circle at 15% 15%, rgba(0, 240, 255, 0.08), transparent 38%),
-        radial-gradient(circle at 85% 30%, rgba(138, 43, 226, 0.1), transparent 42%),
-        linear-gradient(to right, rgba(148, 163, 184, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 56px 56px, 56px 56px;
-      pointer-events: none;
-    }
-
-    /* Subtle CRT scanline texture overlay */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0px,
-        rgba(255, 255, 255, 0) 3px,
-        rgba(0, 0, 0, 0.09) 4px
-      );
-      pointer-events: none;
-      opacity: 0.35;
-    }
-
-    /* Custom Cursor Glow (desktop pointer only) */
-    .cursor-glow {
-      position: fixed;
-      width: 340px;
-      height: 340px;
-      border-radius: 50%;
-      background: radial-gradient(
-        circle,
-        rgba(0, 240, 255, 0.11) 0%,
-        rgba(138, 43, 226, 0.06) 40%,
-        transparent 70%
-      );
-      transform: translate3d(-50%, -50%, 0);
-      pointer-events: none;
-      z-index: -1;
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    @media (hover: none) {
-      .cursor-glow {
-        display: none;
-      }
-    }
-
-    /* Accessible Skip Link & Focus States */
     .skip-link {
       position: absolute;
       left: -9999px;
       top: 12px;
       z-index: 1000;
-      padding: 10px 18px;
-      background: var(--bg-secondary);
-      color: var(--accent-cyan);
-      border: 1px solid var(--accent-cyan);
+      padding: 10px 16px;
+      background: var(--bg-surface);
+      color: var(--accent);
+      border: 1px solid var(--accent);
       border-radius: var(--radius-sm);
       font-weight: 600;
       text-decoration: none;
@@ -167,7 +104,7 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent-cyan);
+      outline: 2px solid var(--accent);
       outline-offset: 3px;
     }
 
@@ -186,52 +123,6 @@
       max-width: 100%;
     }
 
-    /* =========================================================================
-       LOADING CURTAIN (Brief non-blocking intro)
-       ========================================================================= */
-    .loader-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: var(--bg-primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      transition: opacity 0.45s var(--ease-out), visibility 0.45s var(--ease-out);
-    }
-
-    .loader-overlay.hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .loader-ring {
-      width: 46px;
-      height: 46px;
-      border-radius: 50%;
-      border: 2px solid rgba(0, 240, 255, 0.16);
-      border-top-color: var(--accent-cyan);
-      border-right-color: var(--accent-violet);
-      animation: spin 0.85s linear infinite;
-    }
-
-    .loader-label {
-      font-family: var(--font-display);
-      font-size: 0.85rem;
-      letter-spacing: 0.16em;
-      color: var(--text-secondary);
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* =========================================================================
-       LAYOUT UTILITIES & HEADINGS
-       ========================================================================= */
     .container {
       width: 100%;
       max-width: var(--container-max);
@@ -240,60 +131,38 @@
     }
 
     .section {
-      padding-block: 96px;
-      position: relative;
+      padding-block: 80px;
+      border-top: 1px solid var(--border-hairline);
     }
 
-    .section-header {
-      margin-bottom: 48px;
-      max-width: 680px;
+    .section-head {
+      margin-bottom: 40px;
+      max-width: 640px;
     }
 
-    .section-index {
-      font-family: var(--font-mono);
+    .section-kicker {
       font-size: 0.85rem;
       font-weight: 500;
-      color: var(--accent-cyan);
-      letter-spacing: 0.06em;
-      margin-bottom: 10px;
+      color: var(--accent);
+      margin-bottom: 8px;
       display: block;
     }
 
     .section-title {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3vw, 2.35rem);
+      font-weight: 600;
       line-height: 1.2;
       color: var(--text-primary);
       text-wrap: balance;
-      background: linear-gradient(120deg, #ffffff 10%, var(--accent-cyan) 65%, #c084fc 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.18);
+      letter-spacing: -0.01em;
     }
 
-    .section-subtitle {
+    .section-lead {
       margin-top: 12px;
       color: var(--text-muted);
-      font-size: 1rem;
-      max-width: 60ch;
-    }
-
-    /* Glassmorphism Surface Card */
-    .glass-card {
-      background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
-    }
-
-    .glass-card:hover {
-      transform: translateY(-4px);
-      border-color: var(--border-glow);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 240, 255, 0.12);
+      font-size: 0.98rem;
+      max-width: 58ch;
     }
 
     .tabular {
@@ -301,11 +170,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Scroll Reveal Animations */
+    /* Subtle reveal on scroll */
     .reveal {
       opacity: 0;
-      transform: translateY(22px);
-      transition: opacity 0.55s var(--ease-out), transform 0.55s var(--ease-out);
+      transform: translateY(14px);
+      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
     }
 
     .reveal.is-visible {
@@ -314,7 +183,7 @@
     }
 
     /* =========================================================================
-       BUTTONS (Animated Gradient Border & Clean Interactive States)
+       BUTTONS
        ========================================================================= */
     .btn {
       display: inline-flex;
@@ -322,75 +191,51 @@
       justify-content: center;
       gap: 8px;
       min-height: 44px;
-      padding: 10px 22px;
+      padding: 10px 20px;
       border-radius: var(--radius-sm);
       font-size: 0.92rem;
       font-weight: 600;
       white-space: nowrap;
       flex-shrink: 0;
-      position: relative;
-      transition: transform 0.18s var(--ease-out), box-shadow 0.18s var(--ease-out), color 0.18s ease, background-color 0.18s ease;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.16s var(--ease);
     }
 
     .btn-primary {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(138, 43, 226, 0.22));
-      color: var(--text-primary);
-      border: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-
-    .btn-primary::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      padding: 1.5px;
-      border-radius: inherit;
-      background: linear-gradient(120deg, var(--accent-cyan), var(--accent-violet), var(--accent-cyan));
-      background-size: 200% 200%;
-      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-      -webkit-mask-composite: xor;
-      mask-composite: exclude;
-      z-index: -1;
-      animation: borderShift 4s linear infinite;
+      background: var(--accent);
+      color: #131312;
+      border: 1px solid var(--accent);
     }
 
     .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.28), 0 0 18px rgba(138, 43, 226, 0.22);
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      transform: translateY(-1px);
     }
 
     .btn-secondary {
-      background: rgba(15, 19, 34, 0.72);
+      background: transparent;
       color: var(--text-primary);
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong);
     }
 
     .btn-secondary:hover {
-      transform: translateY(-2px);
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      box-shadow: 0 0 18px rgba(0, 240, 255, 0.14);
-    }
-
-    @keyframes borderShift {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
     }
 
     /* =========================================================================
-       NAVBAR (3-Zone Top Bar Contract: Brand — Nav Links — Primary CTA)
+       TOP NAVIGATION (3-Zone Contract: Brand — Links — 1 Primary Action)
        ========================================================================= */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 80;
       height: var(--nav-height);
-      background: var(--bg-nav);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border-subtle);
+      background: var(--bg-header);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .nav-container {
@@ -402,14 +247,13 @@
     }
 
     .brand-mark {
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
       color: var(--text-primary);
       white-space: nowrap;
       flex-shrink: 0;
-      text-shadow: 0 0 14px rgba(0, 240, 255, 0.25);
+      letter-spacing: -0.01em;
     }
 
     .nav-links {
@@ -420,27 +264,14 @@
     }
 
     .nav-link {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
-      position: relative;
-      padding-block: 6px;
-      transition: color 0.18s ease;
-    }
-
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.2s var(--ease-out);
+      padding-block: 4px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
     }
 
     .nav-link:hover,
@@ -449,12 +280,8 @@
     }
 
     .nav-link.active {
-      color: var(--accent-cyan);
-    }
-
-    .nav-link:hover::after,
-    .nav-link.active::after {
-      transform: scaleX(1);
+      color: var(--accent);
+      border-bottom-color: var(--accent);
     }
 
     .nav-actions {
@@ -475,30 +302,27 @@
       width: 44px;
       height: 44px;
       border-radius: var(--radius-sm);
-      background: rgba(15, 19, 34, 0.8);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
       color: var(--text-primary);
     }
 
     .hamburger-btn:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
+      border-color: var(--accent);
+      color: var(--accent);
     }
 
-    /* Mobile Drawer */
     .mobile-menu {
       position: fixed;
       top: var(--nav-height);
       left: 0;
       right: 0;
-      background: rgba(10, 10, 15, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border-glow);
-      padding: 20px 24px 28px;
+      background: var(--bg-page);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 16px 24px 24px;
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 8px;
       z-index: 75;
     }
 
@@ -508,17 +332,17 @@
 
     .mobile-menu .nav-link {
       display: block;
-      padding: 10px 4px;
+      padding: 10px 0;
       font-size: 1rem;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+      border-bottom: 1px solid var(--border-hairline);
     }
 
     .mobile-menu .btn {
-      margin-top: 8px;
+      margin-top: 10px;
       width: 100%;
     }
 
-    @media (min-width: 860px) {
+    @media (min-width: 820px) {
       .nav-links {
         display: flex;
       }
@@ -534,116 +358,13 @@
     }
 
     /* =========================================================================
-       01. HERO SECTION
+       INTRO / HERO (Editorial Split with Portrait & Proof Strip)
        ========================================================================= */
     .hero {
-      min-height: calc(100vh - var(--nav-height));
-      min-height: calc(100dvh - var(--nav-height));
-      display: flex;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-      padding-block: 64px;
+      padding-block: 64px 72px;
     }
 
-    #hero-canvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
-    .hero-scrim {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: radial-gradient(circle at 30% 45%, rgba(10, 10, 15, 0.25), rgba(10, 10, 15, 0.85) 75%);
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 820px;
-    }
-
-    .hero-kicker {
-      font-size: 0.95rem;
-      font-weight: 500;
-      color: var(--accent-cyan);
-      margin-bottom: 14px;
-      letter-spacing: 0.03em;
-    }
-
-    .hero-name {
-      font-family: var(--font-display);
-      font-size: clamp(2.25rem, 5.2vw, 4.1rem);
-      font-weight: 800;
-      line-height: 1.1;
-      color: var(--text-primary);
-      text-wrap: balance;
-      margin-bottom: 16px;
-      text-shadow: 0 0 36px rgba(0, 240, 255, 0.2);
-    }
-
-    .hero-typing-row {
-      font-family: var(--font-display);
-      font-size: clamp(1.15rem, 2.4vw, 1.7rem);
-      font-weight: 600;
-      color: var(--text-secondary);
-      min-height: 2.3rem;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 20px;
-    }
-
-    .typing-text {
-      background: linear-gradient(90deg, var(--accent-cyan), #b77bff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .typing-cursor {
-      display: inline-block;
-      width: 2px;
-      height: 1.25em;
-      background-color: var(--accent-cyan);
-      box-shadow: 0 0 10px var(--accent-cyan);
-      animation: blink 0.9s steps(2, start) infinite;
-    }
-
-    @keyframes blink {
-      to { opacity: 0; }
-    }
-
-    .hero-tagline {
-      font-size: clamp(1.02rem, 1.5vw, 1.2rem);
-      color: var(--text-secondary);
-      max-width: 60ch;
-      margin-bottom: 12px;
-    }
-
-    .hero-meta {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    /* =========================================================================
-       02. ABOUT SECTION & METRICS
-       ========================================================================= */
-    .about-grid {
+    .hero-split {
       display: grid;
       grid-template-columns: 1fr;
       gap: 40px;
@@ -651,44 +372,63 @@
     }
 
     @media (min-width: 860px) {
-      .about-grid {
-        grid-template-columns: 320px 1fr;
+      .hero-split {
+        grid-template-columns: 1.35fr 0.85fr;
         gap: 56px;
       }
     }
 
-    .portrait-frame {
-      position: relative;
-      width: 100%;
-      max-width: 320px;
-      aspect-ratio: 4 / 5;
-      margin-inline: auto;
-      border-radius: var(--radius-lg);
-      padding: 4px;
-      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
-      box-shadow: 0 0 35px rgba(0, 240, 255, 0.2), 0 0 50px rgba(138, 43, 226, 0.18);
+    .hero-eyebrow {
+      font-size: 0.92rem;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
     }
 
-    .portrait-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: calc(var(--radius-lg) - 4px);
-      background: radial-gradient(circle at 50% 25%, #1e293b 0%, #0b0e19 85%);
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      margin-bottom: 20px;
+    }
+
+    .hero-bio {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      position: relative;
+      flex-wrap: wrap;
+      gap: 14px;
     }
 
-    .portrait-inner::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(10, 10, 15, 0.55) 0%, transparent 32%);
-      box-shadow: inset 0 0 24px rgba(10, 10, 15, 0.4);
-      pointer-events: none;
+    /* Portrait Photo Card */
+    .portrait-wrap {
+      width: 100%;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .portrait-frame {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      position: relative;
     }
 
     .portrait-img {
@@ -696,226 +436,178 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 6%;
-      display: block;
     }
 
     .portrait-fallback {
       display: none;
+      width: 100%;
+      height: 100%;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      width: 100%;
-      height: 100%;
-    }
-
-    .portrait-svg {
-      width: 68%;
-      height: 68%;
-    }
-
-    .portrait-caption {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
+      gap: 10px;
       color: var(--text-muted);
-      letter-spacing: 0.04em;
+      font-size: 0.88rem;
     }
 
-    .about-copy p {
-      color: var(--text-secondary);
-      font-size: 1.03rem;
-      margin-bottom: 20px;
-      max-width: 65ch;
+    .portrait-note {
+      margin-top: 10px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
 
-    .about-details {
+    /* Clean Unboxed Metric Strip */
+    .metrics-strip {
+      margin-top: 56px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px 32px;
     }
 
-    .detail-label {
-      display: block;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
+    @media (min-width: 760px) {
+      .metrics-strip {
+        grid-template-columns: repeat(4, 1fr);
+      }
     }
 
-    .detail-value {
-      font-weight: 500;
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+      font-weight: 600;
       color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-
-    .stats-grid {
-      margin-top: 48px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .stat-card {
-      padding: 24px;
-      text-align: left;
-    }
-
-    .stat-number {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
-      font-weight: 700;
-      color: var(--accent-cyan);
-      text-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
       font-variant-numeric: tabular-nums;
+      line-height: 1.15;
       margin-bottom: 6px;
     }
 
-    .stat-label {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
+    .metric-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
       line-height: 1.45;
     }
 
     /* =========================================================================
-       03. SKILLS SECTION (Filterable Glowing Progress Bars)
+       ABOUT & SKILLS (Honest Typographic Lists — No Fake Percentage Bars)
        ========================================================================= */
-    .filter-bar {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding: 6px;
-      background: rgba(15, 19, 34, 0.85);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      margin-bottom: 32px;
-    }
-
-    .filter-btn {
-      padding: 9px 16px;
-      min-height: 40px;
-      border: none;
-      border-radius: var(--radius-sm);
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
-    }
-
-    .filter-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .filter-btn.active {
-      background: linear-gradient(135deg, rgba(0, 240, 255, 0.16), rgba(138, 43, 226, 0.22));
-      color: var(--accent-cyan);
-      box-shadow: inset 0 0 0 1px rgba(0, 240, 255, 0.35);
-    }
-
-    .skills-grid {
+    .about-prose {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-bottom: 48px;
     }
 
-    .skill-group {
-      padding: 26px;
+    @media (min-width: 820px) {
+      .about-prose {
+        grid-template-columns: 1.4fr 0.8fr;
+        gap: 56px;
+      }
     }
 
-    .skill-group.hidden-group {
-      display: none;
+    .about-prose p {
+      color: var(--text-secondary);
+      max-width: 64ch;
+      margin-bottom: 16px;
     }
 
-    .skill-group-title {
-      font-family: var(--font-display);
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 20px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .skill-list {
+    .about-facts {
+      list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      list-style: none;
+      gap: 14px;
+      padding: 20px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      align-self: start;
     }
 
-    .skill-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 12px;
-      margin-bottom: 7px;
-      font-size: 0.92rem;
+    .fact-label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
     }
 
-    .skill-name {
+    .fact-value {
+      font-size: 0.94rem;
       color: var(--text-primary);
       font-weight: 500;
     }
 
-    .skill-level {
-      color: var(--accent-cyan);
-      font-size: 0.82rem;
+    .skills-columns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+      padding-top: 32px;
+      border-top: 1px solid var(--border-hairline);
     }
 
-    .skill-track {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.14);
-      overflow: hidden;
+    .skill-col-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 14px;
     }
 
-    .skill-fill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-violet));
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
-      transform-origin: left center;
-      transform: scaleX(0);
-      transition: transform 0.85s var(--ease-out);
+    .skill-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
     }
 
-    .skill-group.is-visible .skill-fill {
-      transform: scaleX(var(--skill-scale, 0.85));
+    .skill-items li {
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(242, 239, 233, 0.05);
+    }
+
+    .skill-items li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
     }
 
     /* =========================================================================
-       04. PROJECTS SECTION
+       SELECTED WORK / PROJECTS
        ========================================================================= */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
       gap: 24px;
     }
 
     .project-card {
-      padding: 28px;
+      padding: 26px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 20px;
+      transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s var(--ease);
     }
 
-    .project-kicker {
+    .project-card:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-surface-alt);
+      transform: translateY(-2px);
+    }
+
+    .project-type {
       font-size: 0.82rem;
-      color: var(--accent-cyan);
-      margin-bottom: 8px;
+      color: var(--accent);
       font-weight: 500;
+      margin-bottom: 8px;
     }
 
     .project-title {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 600;
       color: var(--text-primary);
       line-height: 1.3;
       margin-bottom: 10px;
@@ -923,23 +615,22 @@
     }
 
     .project-desc {
-      color: var(--text-secondary);
       font-size: 0.94rem;
-      line-height: 1.6;
+      color: var(--text-secondary);
+      line-height: 1.62;
     }
 
-    .project-footer {
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
+    .project-meta {
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
-    .project-tools {
-      font-size: 0.83rem;
+    .project-stack {
+      font-size: 0.84rem;
       color: var(--text-muted);
-      line-height: 1.5;
     }
 
     .project-link {
@@ -948,117 +639,146 @@
       gap: 6px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--accent-cyan);
+      color: var(--text-primary);
       align-self: flex-start;
-      padding-block: 4px;
-      transition: color 0.18s ease, transform 0.18s ease;
+      border-bottom: 1px solid var(--border-strong);
+      padding-bottom: 2px;
+      transition: color 0.16s ease, border-color 0.16s ease;
     }
 
     .project-link:hover {
-      color: #ffffff;
-      transform: translateX(3px);
+      color: var(--accent);
+      border-color: var(--accent);
     }
 
     /* =========================================================================
-       05. EXPERIENCE & EDUCATION TIMELINE
+       EXPERIENCE & EDUCATION LEDGER
        ========================================================================= */
-    .timeline-wrapper {
-      position: relative;
-      padding-left: 28px;
-      max-width: 880px;
+    .filter-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 4px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      margin-bottom: 32px;
     }
 
-    .timeline-wrapper::before {
-      content: "";
-      position: absolute;
-      left: 7px;
-      top: 8px;
-      bottom: 8px;
-      width: 2px;
-      background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-violet), rgba(138, 43, 226, 0.15));
+    .filter-tab {
+      padding: 8px 16px;
+      min-height: 38px;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.16s ease, color 0.16s ease;
     }
 
-    .timeline-item {
-      position: relative;
-      margin-bottom: 24px;
-      padding: 24px 26px;
+    .filter-tab:hover {
+      color: var(--text-primary);
     }
 
-    .timeline-item.hidden-item {
+    .filter-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .ledger {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px 32px;
+      padding-block: 24px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .ledger-row:last-child {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .ledger-row.hidden-row {
       display: none;
     }
 
-    .timeline-node {
-      position: absolute;
-      left: -28px;
-      top: 28px;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--bg-primary);
-      border: 2px solid var(--accent-cyan);
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.65);
-    }
-
-    .timeline-item[data-category="education"] .timeline-node {
-      border-color: var(--accent-violet);
-      box-shadow: 0 0 12px rgba(138, 43, 226, 0.65);
-    }
-
-    .timeline-meta {
-      font-size: 0.84rem;
-      color: var(--accent-cyan);
-      margin-bottom: 6px;
-    }
-
-    .timeline-item[data-category="education"] .timeline-meta {
-      color: #c084fc;
-    }
-
-    .timeline-role {
-      font-family: var(--font-display);
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 4px;
-    }
-
-    .timeline-org {
-      font-size: 0.94rem;
-      color: var(--text-muted);
-      margin-bottom: 12px;
-    }
-
-    .timeline-bullets {
-      padding-left: 18px;
-      color: var(--text-secondary);
-      font-size: 0.93rem;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    /* =========================================================================
-       06. OPEN SOURCE SECTION
-       ========================================================================= */
-    .opensource-card {
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    @media (min-width: 820px) {
-      .opensource-card {
-        grid-template-columns: 1.5fr 1fr;
+    @media (min-width: 720px) {
+      .ledger-row {
+        grid-template-columns: 220px 1fr;
       }
     }
 
-    .opensource-title {
-      font-family: var(--font-display);
+    .ledger-date {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      padding-top: 3px;
+    }
+
+    .ledger-kind {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--accent);
+      margin-top: 2px;
+    }
+
+    .ledger-row[data-category="education"] .ledger-kind {
+      color: var(--text-muted);
+    }
+
+    .ledger-role {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+    }
+
+    .ledger-org {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .ledger-notes {
+      padding-left: 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    /* =========================================================================
+       OPEN SOURCE (ODK & Civic Data)
+       ========================================================================= */
+    .opensource-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      padding: 32px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 820px) {
+      .opensource-layout {
+        grid-template-columns: 1.35fr 1fr;
+        gap: 48px;
+      }
+    }
+
+    .opensource-heading {
+      font-family: var(--font-serif);
       font-size: 1.35rem;
-      font-weight: 700;
+      font-weight: 600;
       color: var(--text-primary);
       margin-bottom: 12px;
       text-wrap: balance;
@@ -1067,62 +787,69 @@
     .opensource-copy p {
       color: var(--text-secondary);
       margin-bottom: 14px;
-      max-width: 64ch;
+      max-width: 62ch;
     }
 
-    .opensource-focus {
+    .opensource-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    .opensource-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 22px;
-      border-radius: var(--radius-md);
-      background: rgba(10, 14, 26, 0.72);
-      border: 1px solid var(--border-subtle);
+      gap: 14px;
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 20px;
     }
 
-    .opensource-focus li {
-      font-size: 0.92rem;
-      color: var(--text-secondary);
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-    }
-
-    .opensource-focus li:last-child {
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .opensource-focus strong {
-      color: var(--accent-cyan);
-      display: block;
-      font-size: 0.86rem;
-      margin-bottom: 2px;
-    }
-
-    /* =========================================================================
-       07. CONTACT SECTION
-       ========================================================================= */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: stretch;
-    }
-
-    @media (min-width: 860px) {
-      .contact-grid {
-        grid-template-columns: 1.25fr 0.85fr;
+    @media (min-width: 820px) {
+      .opensource-list {
+        border-top: none;
+        padding-top: 0;
+        border-left: 1px solid var(--border-hairline);
+        padding-left: 32px;
       }
     }
 
-    .contact-form-card,
-    .contact-info-card {
-      padding: 32px;
+    .opensource-list strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      margin-bottom: 2px;
     }
 
-    .form-group {
-      margin-bottom: 20px;
+    .opensource-list span {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* =========================================================================
+       CONTACT SECTION
+       ========================================================================= */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    @media (min-width: 820px) {
+      .contact-layout {
+        grid-template-columns: 1.2fr 0.9fr;
+        gap: 56px;
+      }
+    }
+
+    .contact-form {
+      padding: 28px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .form-field {
+      margin-bottom: 18px;
     }
 
     .form-label {
@@ -1130,46 +857,45 @@
       font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-primary);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
 
-    .form-control {
+    .form-input {
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       font-family: inherit;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       color: var(--text-primary);
-      background: rgba(10, 12, 22, 0.85);
-      border: 1px solid var(--border-subtle);
+      background: var(--bg-page);
+      border: 1px solid var(--border-hairline);
       border-radius: var(--radius-sm);
-      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      transition: border-color 0.16s ease;
     }
 
-    .form-control:focus {
+    .form-input:focus {
       outline: none;
-      border-color: var(--accent-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.15);
+      border-color: var(--accent);
     }
 
-    .form-control[aria-invalid="true"] {
+    .form-input[aria-invalid="true"] {
       border-color: var(--danger);
     }
 
-    textarea.form-control {
-      min-height: 132px;
+    textarea.form-input {
+      min-height: 128px;
       resize: vertical;
     }
 
     .field-error {
-      margin-top: 6px;
-      font-size: 0.84rem;
+      margin-top: 5px;
+      font-size: 0.83rem;
       color: var(--danger);
       min-height: 1.2em;
     }
 
     .form-status {
       margin-top: 16px;
-      padding: 12px 16px;
+      padding: 12px 14px;
       border-radius: var(--radius-sm);
       font-size: 0.9rem;
       display: none;
@@ -1177,81 +903,69 @@
 
     .form-status.success {
       display: block;
-      background: rgba(52, 211, 153, 0.12);
-      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(74, 222, 128, 0.1);
+      border: 1px solid rgba(74, 222, 128, 0.35);
       color: var(--success);
     }
 
     .form-status.error {
       display: block;
-      background: rgba(251, 113, 133, 0.12);
-      border: 1px solid rgba(251, 113, 133, 0.4);
+      background: rgba(248, 113, 113, 0.1);
+      border: 1px solid rgba(248, 113, 113, 0.35);
       color: var(--danger);
     }
 
-    .contact-info-card {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .contact-info-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
+    .direct-channels h3 {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
       color: var(--text-primary);
       margin-bottom: 10px;
     }
 
-    .contact-links {
+    .direct-channels p {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .channel-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      margin-top: 20px;
+      border-top: 1px solid var(--border-hairline);
     }
 
-    .contact-link-item a {
+    .channel-list li a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
-      background: rgba(10, 12, 22, 0.72);
-      border: 1px solid var(--border-subtle);
-      color: var(--text-secondary);
-      transition: border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      gap: 16px;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      transition: color 0.16s ease;
     }
 
-    .contact-link-item a:hover {
-      border-color: var(--accent-cyan);
-      color: var(--accent-cyan);
-      transform: translateX(3px);
+    .channel-list li a:hover {
+      color: var(--accent);
     }
 
-    .contact-link-label {
+    .channel-name {
       font-weight: 600;
       color: var(--text-primary);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
     }
 
-    .contact-link-sub {
-      font-size: 0.85rem;
+    .channel-detail {
+      font-size: 0.88rem;
       color: var(--text-muted);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      max-width: 240px;
     }
 
     /* =========================================================================
-       08. FOOTER
+       FOOTER
        ========================================================================= */
     .site-footer {
-      border-top: 1px solid var(--border-subtle);
-      padding-block: 32px;
-      background: rgba(10, 10, 15, 0.9);
+      border-top: 1px solid var(--border-hairline);
+      padding-block: 28px;
     }
 
     .footer-inner {
@@ -1267,32 +981,15 @@
       color: var(--text-muted);
     }
 
-    /* =========================================================================
-       TOAST FEEDBACK (Accessible notification for Download CV placeholder)
-       ========================================================================= */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      z-index: 150;
-      max-width: 360px;
-      padding: 14px 18px;
-      border-radius: var(--radius-sm);
-      background: rgba(15, 19, 34, 0.95);
-      border: 1px solid var(--border-glow);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.18);
-      color: var(--text-primary);
-      font-size: 0.9rem;
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+    .back-to-top {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-block: 6px;
     }
 
-    .toast.visible {
-      opacity: 1;
-      transform: translateY(0);
-      pointer-events: auto;
+    .back-to-top:hover {
+      color: var(--accent);
     }
 
     /* =========================================================================
@@ -1303,33 +1000,14 @@
         scroll-behavior: auto;
       }
 
-      .loader-overlay,
-      .cursor-glow,
-      body::after {
-        display: none !important;
-      }
-
       .reveal {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
       }
 
-      .skill-fill {
-        transform: scaleX(var(--skill-scale, 0.85)) !important;
-        transition: none !important;
-      }
-
-      .btn-primary::before,
-      .typing-cursor,
-      .loader-ring {
-        animation: none !important;
-      }
-
-      .glass-card:hover,
       .btn:hover,
-      .project-link:hover,
-      .contact-link-item a:hover {
+      .project-card:hover {
         transform: none !important;
       }
     }
@@ -1339,41 +1017,31 @@
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
 
-  <!-- Subtle initial loading overlay (auto-dismisses cleanly) -->
-  <div id="loader" class="loader-overlay" aria-hidden="true">
-    <div class="loader-ring"></div>
-    <span class="loader-label">Randydan Njikam</span>
-  </div>
-
-  <!-- Soft ambient cursor glow -->
-  <div id="cursor-glow" class="cursor-glow" aria-hidden="true"></div>
-
   <!-- =====================================================================
-       STICKY TRANSLUCENT NAVBAR (3 Zones: Brand — Links — 1 Primary Action)
+       NAVIGATION (3 Zones: Brand — Links — Primary Action)
        ===================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
-      <a href="#hero" class="brand-mark">Randydan</a>
+      <a href="#intro" class="brand-mark">Randydan Njikam</a>
 
       <nav aria-label="Primary navigation">
         <ul class="nav-links">
           <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#skills" class="nav-link">Skills</a></li>
-          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#projects" class="nav-link">Work</a></li>
           <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#open-source" class="nav-link">Open Source</a></li>
           <li><a href="#contact" class="nav-link">Contact</a></li>
         </ul>
       </nav>
 
       <div class="nav-actions">
-        <!-- EDIT CV LINK: Point href to your hosted PDF file when deploying -->
         <a
-          href="public/assets/aistudio/Randydan_Njikam__1__6646328a.pdf"
+          href="/assets/aistudio/Randydan_Njikam__1__6646328a.pdf"
           download="Randydan_Ejei_Njikam_CV.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          id="cv-download-btn"
-          class="btn btn-primary nav-cta-desktop"
+          data-asset-pdf
+          class="btn btn-secondary nav-cta-desktop"
         >
           Download CV
         </a>
@@ -1386,7 +1054,7 @@
           aria-controls="mobile-menu"
           aria-label="Toggle navigation menu"
         >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
             <line x1="3" y1="12" x2="21" y2="12"></line>
             <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -1397,16 +1065,16 @@
 
     <div id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation">
       <a href="#about" class="nav-link">About</a>
-      <a href="#skills" class="nav-link">Skills</a>
-      <a href="#projects" class="nav-link">Projects</a>
+      <a href="#projects" class="nav-link">Work</a>
       <a href="#experience" class="nav-link">Experience</a>
+      <a href="#open-source" class="nav-link">Open Source</a>
       <a href="#contact" class="nav-link">Contact</a>
       <a
-        href="public/assets/aistudio/Randydan_Njikam__1__6646328a.pdf"
+        href="/assets/aistudio/Randydan_Njikam__1__6646328a.pdf"
         download="Randydan_Ejei_Njikam_CV.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        id="cv-download-mobile"
+        data-asset-pdf
         class="btn btn-primary"
       >
         Download CV
@@ -1416,356 +1084,258 @@
 
   <main id="main-content">
     <!-- ===================================================================
-         01. HERO SECTION
+         INTRO / HERO
          =================================================================== -->
-    <section id="hero" class="hero">
-      <canvas id="hero-canvas" aria-hidden="true"></canvas>
-      <div class="hero-scrim" aria-hidden="true"></div>
+    <section id="intro" class="hero">
+      <div class="container">
+        <div class="hero-split">
+          <div>
+            <p class="hero-eyebrow">Junior Software Engineer · Fullstack &amp; ODK Data Systems</p>
+            <h1 class="hero-title">Hi, I’m Randydan Ejei Njikam.</h1>
+            <p class="hero-bio">
+              I build web applications, database backends, and digital data collection workflows. Based in Mendong, Yaoundé, I focus on practical software and open-source tools like ODK that support health research, education, and humanitarian work.
+            </p>
+            <p class="hero-meta">
+              Mendong, Yaoundé, Cameroon · English (Fluent) · French (Proficient)
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">See my work</a>
+              <a href="#contact" class="btn btn-secondary">Get in touch</a>
+            </div>
+          </div>
 
-      <div class="container hero-content">
-        <p class="hero-kicker">
-          Junior Software Engineer · Fullstack Developer · Data Systems &amp; ODK Specialist
-        </p>
-        <h1 class="hero-name">Randydan Ejei Njikam</h1>
-
-        <div class="hero-typing-row" aria-live="polite">
-          <span>I work as a</span>
-          <span id="typing-output" class="typing-text">Fullstack Developer</span>
-          <span class="typing-cursor" aria-hidden="true"></span>
+          <div class="portrait-wrap">
+            <div class="portrait-frame">
+              <img
+                src="/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png"
+                alt="Portrait of Randydan Ejei Njikam"
+                class="portrait-img"
+                data-asset-img
+                referrerpolicy="no-referrer"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='public/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+              />
+              <div class="portrait-fallback" role="img" aria-label="Portrait fallback for Randydan Ejei Njikam">
+                <span>Randydan Ejei Njikam</span>
+              </div>
+            </div>
+            <p class="portrait-note">Randydan Ejei Njikam — Yaoundé, Cameroon</p>
+          </div>
         </div>
 
-        <p class="hero-tagline">
-          Building digital tools for data, health and humanitarian impact.
-        </p>
-        <p class="hero-meta">
-          Mendong, Yaoundé, Cameroon · English (Fluent) · French (Proficient)
-        </p>
-
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View my work</a>
-          <a href="#contact" class="btn btn-secondary">Contact me</a>
+        <div class="metrics-strip reveal">
+          <div>
+            <div class="metric-value">3</div>
+            <div class="metric-label">Software development roles &amp; internships</div>
+          </div>
+          <div>
+            <div class="metric-value">10,000+</div>
+            <div class="metric-label">Records processed &amp; verified monthly</div>
+          </div>
+          <div>
+            <div class="metric-value">99%</div>
+            <div class="metric-label">Data accuracy across audited records</div>
+          </div>
+          <div>
+            <div class="metric-value">40%</div>
+            <div class="metric-label">Reduction in manual school paperwork</div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         02. ABOUT SECTION
+         ABOUT & SKILLS
          =================================================================== -->
     <section id="about" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">01. About</span>
-          <h2 class="section-title">Engineering reliable systems for real-world impact</h2>
+        <div class="section-head reveal">
+          <span class="section-kicker">About &amp; Stack</span>
+          <h2 class="section-title">Practical engineering from backend APIs to field data capture</h2>
         </div>
 
-        <div class="about-grid">
-          <div class="portrait-frame reveal">
-            <div class="portrait-inner">
-              <img
-                src="public/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png"
-                alt="Portrait of Randydan Ejei Njikam"
-                class="portrait-img"
-                referrerpolicy="no-referrer"
-                onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-              />
-              <div class="portrait-fallback" role="img" aria-label="Portrait fallback for Randydan Ejei Njikam">
-                <svg class="portrait-svg" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="portraitGrad" x1="0" y1="0" x2="200" y2="200" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#00f0ff" />
-                      <stop offset="100%" stop-color="#8a2be2" />
-                    </linearGradient>
-                  </defs>
-                  <circle cx="100" cy="100" r="88" stroke="url(#portraitGrad)" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.55" />
-                  <circle cx="100" cy="76" r="32" stroke="url(#portraitGrad)" stroke-width="2.5" fill="rgba(0,240,255,0.06)" />
-                  <path d="M44 166C44 134 69 116 100 116C131 116 156 134 156 166" stroke="url(#portraitGrad)" stroke-width="2.5" stroke-linecap="round" fill="rgba(138,43,226,0.08)" />
-                </svg>
-                <span class="portrait-caption">Randydan Ejei Njikam</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-copy reveal">
+        <div class="about-prose reveal">
+          <div>
             <p>
-              Junior Software Engineer with hands-on experience in fullstack development, data systems and digital transformation projects. I build school and backend management systems, process large datasets and set up digital data workflows.
+              I am a Junior Software Engineer with hands-on experience across fullstack web development, SQL optimization, and digital transformation projects. Whether building a school management platform in Angular and C# or maintaining high-volume datasets, I care about software that stays reliable under everyday use.
             </p>
             <p>
-              I am passionate about open-source tools like ODK and eager to contribute to projects that power clinical trials, election monitoring and humanitarian response.
+              Alongside application development, I work closely with electronic data capture systems—deploying ODK Central and REDCap on Linux servers, authoring validated XLSForms, and designing Excel pipelines that save teams hours of repetitive manual work.
             </p>
-
-            <div class="about-details">
-              <div>
-                <span class="detail-label">Location</span>
-                <span class="detail-value">Mendong, Yaoundé, Cameroon</span>
-              </div>
-              <div>
-                <span class="detail-label">Languages</span>
-                <span class="detail-value">English (Fluent), French (Proficient)</span>
-              </div>
-              <div>
-                <span class="detail-label">Primary Focus</span>
-                <span class="detail-value">Fullstack Web, ODK &amp; Data Systems</span>
-              </div>
-            </div>
           </div>
+
+          <ul class="about-facts">
+            <li>
+              <span class="fact-label">Location</span>
+              <span class="fact-value">Mendong, Yaoundé, Cameroon</span>
+            </li>
+            <li>
+              <span class="fact-label">Languages</span>
+              <span class="fact-value">English (Fluent), French (Proficient)</span>
+            </li>
+            <li>
+              <span class="fact-label">Degree</span>
+              <span class="fact-value">B.Tech &amp; HND in Software Engineering</span>
+            </li>
+            <li>
+              <span class="fact-label">Open Source Interest</span>
+              <span class="fact-value">ODK, Clinical Trials &amp; Civic Data</span>
+            </li>
+          </ul>
         </div>
 
-        <div class="stats-grid">
-          <div class="glass-card stat-card reveal">
-            <div class="stat-number">3</div>
-            <div class="stat-label">Internships and roles in software development</div>
+        <div class="skills-columns reveal" aria-label="Technical skills">
+          <div>
+            <h3 class="skill-col-title">Programming &amp; Frameworks</h3>
+            <ul class="skill-items">
+              <li>TypeScript</li>
+              <li>Angular (RxJS)</li>
+              <li>PHP</li>
+              <li>C#</li>
+              <li>JavaScript</li>
+              <li>HTML &amp; CSS</li>
+            </ul>
           </div>
-          <div class="glass-card stat-card reveal">
-            <div class="stat-number">10,000+</div>
-            <div class="stat-label">Records processed and verified monthly</div>
+
+          <div>
+            <h3 class="skill-col-title">Databases</h3>
+            <ul class="skill-items">
+              <li>PostgreSQL</li>
+              <li>MySQL</li>
+              <li>Microsoft Access</li>
+            </ul>
           </div>
-          <div class="glass-card stat-card reveal">
-            <div class="stat-number">99%</div>
-            <div class="stat-label">Verified data accuracy across datasets</div>
+
+          <div>
+            <h3 class="skill-col-title">Data Systems</h3>
+            <ul class="skill-items">
+              <li>ODK (Central, XLSForms, Enketo)</li>
+              <li>REDCap</li>
+              <li>Microsoft Excel &amp; Google Sheets</li>
+              <li>CRM &amp; ERP Tools</li>
+            </ul>
           </div>
-          <div class="glass-card stat-card reveal">
-            <div class="stat-number">40%</div>
-            <div class="stat-label">Reduction in manual institutional paperwork</div>
+
+          <div>
+            <h3 class="skill-col-title">Practices &amp; Tools</h3>
+            <ul class="skill-items">
+              <li>REST APIs</li>
+              <li>Git &amp; GitHub</li>
+              <li>Agile Teamwork</li>
+              <li>Linux Basics</li>
+              <li>AWS (Entry-level Deployment)</li>
+              <li>Fast Typing (70 WPM)</li>
+            </ul>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         03. SKILLS SECTION
-         =================================================================== -->
-    <section id="skills" class="section">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">02. Technical Stack</span>
-          <h2 class="section-title">Skills &amp; core tooling</h2>
-          <p class="section-subtitle">
-            Fullstack engineering combined with field-tested electronic data capture and relational database systems.
-          </p>
-        </div>
-
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter skills by category">
-          <button type="button" class="filter-btn active" data-skill-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-skill-filter="programming" role="tab" aria-selected="false">Programming &amp; Frameworks</button>
-          <button type="button" class="filter-btn" data-skill-filter="databases" role="tab" aria-selected="false">Databases</button>
-          <button type="button" class="filter-btn" data-skill-filter="data-systems" role="tab" aria-selected="false">Data Systems</button>
-          <button type="button" class="filter-btn" data-skill-filter="practices" role="tab" aria-selected="false">Practices &amp; Tools</button>
-        </div>
-
-        <div class="skills-grid">
-          <!-- Programming & Frameworks -->
-          <article class="glass-card skill-group reveal" data-skill-group="programming">
-            <h3 class="skill-group-title">Programming &amp; Frameworks</h3>
-            <ul class="skill-list">
-              <li>
-                <div class="skill-header"><span class="skill-name">TypeScript</span><span class="skill-level tabular">88%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.88;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Angular (RxJS)</span><span class="skill-level tabular">85%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.85;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">PHP</span><span class="skill-level tabular">84%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.84;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">C#</span><span class="skill-level tabular">80%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.80;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">JavaScript</span><span class="skill-level tabular">88%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.88;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">HTML &amp; CSS</span><span class="skill-level tabular">92%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.92;"></div></div>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Databases -->
-          <article class="glass-card skill-group reveal" data-skill-group="databases">
-            <h3 class="skill-group-title">Databases</h3>
-            <ul class="skill-list">
-              <li>
-                <div class="skill-header"><span class="skill-name">PostgreSQL</span><span class="skill-level tabular">82%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.82;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">MySQL</span><span class="skill-level tabular">88%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.88;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Microsoft Access</span><span class="skill-level tabular">80%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.80;"></div></div>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Data Systems -->
-          <article class="glass-card skill-group reveal" data-skill-group="data-systems">
-            <h3 class="skill-group-title">Data Systems</h3>
-            <ul class="skill-list">
-              <li>
-                <div class="skill-header"><span class="skill-name">ODK (Central, XLSForms, Enketo)</span><span class="skill-level tabular">90%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.90;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">REDCap</span><span class="skill-level tabular">84%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.84;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Excel &amp; Google Sheets</span><span class="skill-level tabular">94%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.94;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">CRM &amp; ERP Tools</span><span class="skill-level tabular">78%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.78;"></div></div>
-              </li>
-            </ul>
-          </article>
-
-          <!-- Practices & Tools -->
-          <article class="glass-card skill-group reveal" data-skill-group="practices">
-            <h3 class="skill-group-title">Practices &amp; Tools</h3>
-            <ul class="skill-list">
-              <li>
-                <div class="skill-header"><span class="skill-name">REST APIs</span><span class="skill-level tabular">86%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.86;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Git &amp; GitHub</span><span class="skill-level tabular">88%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.88;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Agile Teamwork</span><span class="skill-level tabular">85%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.85;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Linux Basics</span><span class="skill-level tabular">78%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.78;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">AWS (Entry-level Deployment)</span><span class="skill-level tabular">70%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.70;"></div></div>
-              </li>
-              <li>
-                <div class="skill-header"><span class="skill-name">Fast Typing (70 WPM)</span><span class="skill-level tabular">92%</span></div>
-                <div class="skill-track"><div class="skill-fill" style="--skill-scale: 0.92;"></div></div>
-              </li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================================================================
-         04. PROJECTS SECTION
+         PROJECTS
          =================================================================== -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">03. Selected Work</span>
-          <h2 class="section-title">Featured projects</h2>
-          <p class="section-subtitle">
-            Applications, APIs, cloud deployments, and data workflows built across internships, production environments, and personal repositories.
+        <div class="section-head reveal">
+          <span class="section-kicker">Selected Work</span>
+          <h2 class="section-title">Projects &amp; systems I’ve built</h2>
+          <p class="section-lead">
+            A mix of internship deliverables, production data deployments, and personal GitHub work.
           </p>
         </div>
 
         <div class="projects-grid">
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Fullstack Application</p>
+              <p class="project-type">Fullstack Web App</p>
               <h3 class="project-title">School Management System</h3>
               <p class="project-desc">
-                Reduced manual institutional paperwork by 40% by digitizing student records and academic workflows. Built in a 3-person team using Git and Agile sprints with reactive RxJS state streams.
+                Built with two teammates during Agile sprints at CBC Bamenda. Digitized student and administrative records, cutting manual paperwork by 40% with reactive RxJS data streams.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">Angular · TypeScript · C# Backend · RxJS · Git</p>
+            <div class="project-meta">
+              <p class="project-stack">Angular · TypeScript · C# Backend · RxJS · Git</p>
               <a href="https://github.com/Randydan" target="_blank" rel="noopener noreferrer" class="project-link">
-                View on GitHub <span aria-hidden="true">→</span>
+                GitHub profile <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Backend &amp; Performance</p>
-              <h3 class="project-title">Backend APIs in PHP &amp; SQL Optimization</h3>
+              <p class="project-type">Backend Engineering</p>
+              <h3 class="project-title">PHP Backend APIs &amp; SQL Tuning</h3>
               <p class="project-desc">
-                Designed and integrated RESTful PHP endpoints for frontend web applications while refactoring and indexing SQL queries to achieve a 25% faster API response time.
+                Built RESTful PHP endpoints for client applications at TESKTEDIA and refactored slow SQL queries, improving backend response times by 25%.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">PHP · MySQL · PostgreSQL · REST APIs</p>
+            <div class="project-meta">
+              <p class="project-stack">PHP · MySQL · PostgreSQL · REST APIs</p>
               <a href="https://github.com/Randydan" target="_blank" rel="noopener noreferrer" class="project-link">
-                View on GitHub <span aria-hidden="true">→</span>
+                GitHub profile <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Cloud Infrastructure</p>
+              <p class="project-type">Cloud Setup</p>
               <h3 class="project-title">ODK &amp; REDCap Cloud Deployment</h3>
               <p class="project-desc">
-                Installed, configured, and secured ODK Central and REDCap on a Linux-based cloud environment to support production health and field research data collection.
+                Installed and configured ODK Central and REDCap on a Linux cloud environment at CHITRES to support production health and field data collection.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">ODK Central · REDCap · Linux · Cloud Hosting</p>
+            <div class="project-meta">
+              <p class="project-stack">ODK Central · REDCap · Linux · Cloud Hosting</p>
               <a href="#contact" class="project-link">
-                Request architecture notes <span aria-hidden="true">→</span>
+                Ask about setup <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Electronic Data Capture</p>
-              <h3 class="project-title">ODK Form Design &amp; Templates</h3>
+              <p class="project-type">Survey Engineering</p>
+              <h3 class="project-title">ODK XLSForm Design &amp; Templates</h3>
               <p class="project-desc">
-                Engineered validated XLSForm instruments deployed via ODK Central and tested end-to-end in ODK Collect and Enketo web forms, sharing reusable survey templates with student researchers.
+                Authored XLSForm questionnaires tested in ODK Collect and Enketo via ODK Central, and shared reusable survey templates with student researchers.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">XLSForms · ODK Collect · Enketo · ODK Central</p>
+            <div class="project-meta">
+              <p class="project-stack">XLSForms · ODK Collect · Enketo · ODK Central</p>
               <a href="#open-source" class="project-link">
-                Explore ODK focus <span aria-hidden="true">→</span>
+                Read ODK notes <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Data Automation</p>
-              <h3 class="project-title">Excel Reporting Workflows</h3>
+              <p class="project-type">Data Workflows</p>
+              <h3 class="project-title">Excel Reporting Automation</h3>
               <p class="project-desc">
-                Built automated validation and reporting pipelines in Microsoft Excel to process 10,000+ monthly records at 99% accuracy, cutting manual processing time by 30%.
+                Created structured Excel validation and reporting workflows to verify 10,000+ monthly records at 99% accuracy while cutting manual processing time by 30%.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">Microsoft Excel · Data Validation · Google Sheets</p>
+            <div class="project-meta">
+              <p class="project-stack">Microsoft Excel · Data Validation · Google Sheets</p>
               <a href="#experience" class="project-link">
-                See role impact <span aria-hidden="true">→</span>
+                See experience <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
 
-          <article class="glass-card project-card reveal">
+          <article class="project-card reveal">
             <div>
-              <p class="project-kicker">Open Repositories</p>
-              <h3 class="project-title">Personal GitHub Projects</h3>
+              <p class="project-type">Personal Code</p>
+              <h3 class="project-title">TypeScript &amp; Angular Repositories</h3>
               <p class="project-desc">
-                Collection of TypeScript and Angular task trackers, responsive web interfaces, and API-driven dashboards exploring clean architecture and asynchronous data flows.
+                Small TypeScript and Angular applications on GitHub, including task trackers and API-backed dashboards built to sharpen frontend architecture.
               </p>
             </div>
-            <div class="project-footer">
-              <p class="project-tools">TypeScript · Angular · REST APIs · HTML/CSS</p>
+            <div class="project-meta">
+              <p class="project-stack">TypeScript · Angular · REST APIs · HTML/CSS</p>
               <a href="https://github.com/Randydan" target="_blank" rel="noopener noreferrer" class="project-link">
-                Browse GitHub profile <span aria-hidden="true">→</span>
+                Browse repositories <span aria-hidden="true">→</span>
               </a>
             </div>
           </article>
@@ -1774,138 +1344,167 @@
     </section>
 
     <!-- ===================================================================
-         05. EXPERIENCE & EDUCATION TIMELINE
+         EXPERIENCE & EDUCATION
          =================================================================== -->
     <section id="experience" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">04. Background</span>
+        <div class="section-head reveal">
+          <span class="section-kicker">Background</span>
           <h2 class="section-title">Experience &amp; education</h2>
-          <p class="section-subtitle">
-            Progression from foundational software engineering degrees to fullstack internships and production data systems administration.
-          </p>
         </div>
 
-        <div class="filter-bar reveal" role="tablist" aria-label="Filter timeline entries">
-          <button type="button" class="filter-btn active" data-timeline-filter="all" role="tab" aria-selected="true">All</button>
-          <button type="button" class="filter-btn" data-timeline-filter="experience" role="tab" aria-selected="false">Experience</button>
-          <button type="button" class="filter-btn" data-timeline-filter="education" role="tab" aria-selected="false">Education</button>
+        <div class="filter-tabs reveal" role="tablist" aria-label="Filter experience and education">
+          <button type="button" class="filter-tab active" data-ledger-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-tab" data-ledger-filter="experience" role="tab" aria-selected="false">Experience</button>
+          <button type="button" class="filter-tab" data-ledger-filter="education" role="tab" aria-selected="false">Education</button>
         </div>
 
-        <div class="timeline-wrapper">
+        <div class="ledger">
           <!-- Experience -->
-          <article class="glass-card timeline-item reveal" data-category="experience">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">Sept 2024 – Present · Experience</p>
-            <h3 class="timeline-role">Data Entry Clerk / IT Assistant</h3>
-            <p class="timeline-org">CHITRES · Yaoundé, Cameroon</p>
-            <ul class="timeline-bullets">
-              <li>Processed and verified 10,000+ records monthly with 99% data accuracy.</li>
-              <li>Designed Excel workflows that reduced manual data processing time by 30%.</li>
-              <li>Maintained strict compliance with data security and confidentiality standards.</li>
-              <li>Installed and configured ODK and REDCap on a Linux-based cloud system.</li>
-            </ul>
+          <article class="ledger-row reveal" data-category="experience">
+            <div class="ledger-date tabular">
+              Sept 2024 – Present
+              <span class="ledger-kind">Work Experience</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">Data Entry Clerk / IT Assistant</h3>
+              <p class="ledger-org">CHITRES · Yaoundé, Cameroon</p>
+              <ul class="ledger-notes">
+                <li>Processed and verified 10,000+ records monthly with 99% accuracy, strengthening data integrity.</li>
+                <li>Designed Excel reporting workflows that cut manual processing time by 30%.</li>
+                <li>Maintained strict compliance with data security and confidentiality standards.</li>
+                <li>Installed ODK and REDCap on a Linux-based cloud system for production data collection.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="experience">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">Apr 2024 – Aug 2024 · Experience</p>
-            <h3 class="timeline-role">Fullstack Developer Intern</h3>
-            <p class="timeline-org">CBC · Bamenda, Cameroon</p>
-            <ul class="timeline-bullets">
-              <li>Built a school management system using Angular and a C# backend.</li>
-              <li>Used RxJS to manage asynchronous data streams cleanly across UI views.</li>
-              <li>Collaborated in a 3-developer Agile team using Git version control.</li>
-            </ul>
+          <article class="ledger-row reveal" data-category="experience">
+            <div class="ledger-date tabular">
+              Apr 2024 – Aug 2024
+              <span class="ledger-kind">Work Experience</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">Fullstack Developer Intern</h3>
+              <p class="ledger-org">CBC · Bamenda, Cameroon</p>
+              <ul class="ledger-notes">
+                <li>Built a school management system with Angular (TypeScript) and a C# backend, reducing manual paperwork by 40%.</li>
+                <li>Used RxJS observables to manage asynchronous data streams cleanly.</li>
+                <li>Collaborated in a team of 3 developers using Git and Agile sprints.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="experience">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">Jun 2023 – Sept 2023 · Experience</p>
-            <h3 class="timeline-role">Backend Developer Intern</h3>
-            <p class="timeline-org">TESKTEDIA · Buea, Cameroon</p>
-            <ul class="timeline-bullets">
-              <li>Built PHP backend APIs to support client-facing web applications.</li>
-              <li>Optimized SQL queries, delivering 25% faster response times.</li>
-              <li>Integrated backend APIs closely with frontend developers.</li>
-            </ul>
+          <article class="ledger-row reveal" data-category="experience">
+            <div class="ledger-date tabular">
+              Jun 2023 – Sept 2023
+              <span class="ledger-kind">Work Experience</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">Backend Developer Intern</h3>
+              <p class="ledger-org">TESKTEDIA · Buea, Cameroon</p>
+              <ul class="ledger-notes">
+                <li>Built PHP backend APIs to serve requests from frontend web clients.</li>
+                <li>Optimized SQL queries, improving backend response time by 25%.</li>
+                <li>Worked directly with frontend developers to integrate APIs into production.</li>
+              </ul>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="experience">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">Apr 2023 – May 2023 · Experience</p>
-            <h3 class="timeline-role">Sales Agent</h3>
-            <p class="timeline-org">Teclanet · Buea, Cameroon</p>
-            <ul class="timeline-bullets">
-              <li>Delivered frontline client support and maintained structured CRM interaction logs.</li>
-            </ul>
+          <article class="ledger-row reveal" data-category="experience">
+            <div class="ledger-date tabular">
+              Apr 2023 – May 2023
+              <span class="ledger-kind">Work Experience</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">Sales Agent</h3>
+              <p class="ledger-org">Teclanet · Buea, Cameroon</p>
+              <ul class="ledger-notes">
+                <li>Provided client support and logged customer interactions using CRM tools.</li>
+              </ul>
+            </div>
           </article>
 
           <!-- Education -->
-          <article class="glass-card timeline-item reveal" data-category="education">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">2022 – 2023 · Education</p>
-            <h3 class="timeline-role">B.Tech, Software Engineering</h3>
-            <p class="timeline-org">HIBMAT · Buea, Cameroon</p>
+          <article class="ledger-row reveal" data-category="education">
+            <div class="ledger-date tabular">
+              2022 – 2023
+              <span class="ledger-kind">Education</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">B.Tech, Software Engineering</h3>
+              <p class="ledger-org">HIBMAT · Buea, Cameroon</p>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="education">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">2020 – 2022 · Education</p>
-            <h3 class="timeline-role">HND, Software Engineering</h3>
-            <p class="timeline-org">HIBMAT · Buea, Cameroon</p>
+          <article class="ledger-row reveal" data-category="education">
+            <div class="ledger-date tabular">
+              2020 – 2022
+              <span class="ledger-kind">Education</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">HND, Software Engineering</h3>
+              <p class="ledger-org">HIBMAT · Buea, Cameroon</p>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="education">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">2020 · Education</p>
-            <h3 class="timeline-role">GCE Advanced Level</h3>
-            <p class="timeline-org">KLMA · Limbe, Cameroon</p>
+          <article class="ledger-row reveal" data-category="education">
+            <div class="ledger-date tabular">
+              2020
+              <span class="ledger-kind">Education</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">GCE Advanced Level</h3>
+              <p class="ledger-org">KLMA · Limbe, Cameroon</p>
+            </div>
           </article>
 
-          <article class="glass-card timeline-item reveal" data-category="education">
-            <span class="timeline-node" aria-hidden="true"></span>
-            <p class="timeline-meta tabular">2018 · Education</p>
-            <h3 class="timeline-role">GCE Ordinary Level</h3>
-            <p class="timeline-org">GBHS Atiela, Cameroon</p>
+          <article class="ledger-row reveal" data-category="education">
+            <div class="ledger-date tabular">
+              2018
+              <span class="ledger-kind">Education</span>
+            </div>
+            <div>
+              <h3 class="ledger-role">GCE Ordinary Level</h3>
+              <p class="ledger-org">GBHS Atiela, Cameroon</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
     <!-- ===================================================================
-         06. OPEN SOURCE SECTION
+         OPEN SOURCE
          =================================================================== -->
     <section id="open-source" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">05. Open Source</span>
-          <h2 class="section-title">ODK &amp; civic data commitment</h2>
+        <div class="section-head reveal">
+          <span class="section-kicker">Open Source</span>
+          <h2 class="section-title">ODK &amp; public-interest technology</h2>
         </div>
 
-        <div class="glass-card opensource-card reveal">
+        <div class="opensource-layout reveal">
           <div class="opensource-copy">
-            <h3 class="opensource-title">Advancing open-source data collection ecosystems</h3>
+            <h3 class="opensource-heading">Why ODK matters to my work</h3>
             <p>
-              I actively follow ODK open-source development, release notes, and technical documentation across ODK Central, XLSForm specifications, ODK Collect, and Enketo.
+              I closely follow ODK’s open-source development, release notes, and documentation across ODK Central, XLSForms, ODK Collect, and Enketo.
             </p>
             <p>
-              Through hands-on XLSForm prototyping, Linux cloud deployments, and sharing reusable survey templates with student researchers, I aim to contribute directly to open-source tools that power clinical trials, election monitoring, and humanitarian response.
+              Beyond installing and configuring ODK for production data collection, I experiment with XLSForm design and share form templates with student researchers—and I am eager to contribute to open-source tools that power clinical trials, election monitoring, and humanitarian response.
             </p>
           </div>
 
-          <ul class="opensource-focus">
+          <ul class="opensource-list">
             <li>
-              <strong>ODK Central &amp; Enketo</strong>
-              Cloud deployment, web form testing, and structured submission pipelines.
+              <strong>ODK Central &amp; Collect</strong>
+              <span>Server setup on Linux and end-to-end mobile form testing.</span>
             </li>
             <li>
-              <strong>XLSForm Knowledge Sharing</strong>
-              Validated survey templates shared to accelerate student research data quality.
+              <strong>XLSForms &amp; Enketo</strong>
+              <span>Reusable survey templates shared with student researchers.</span>
             </li>
             <li>
-              <strong>Mission Alignment</strong>
-              Clinical trials, election observation, and humanitarian field operations.
+              <strong>Target Impact Areas</strong>
+              <span>Clinical trials, election monitoring, and humanitarian response.</span>
             </li>
           </ul>
         </div>
@@ -1913,41 +1512,41 @@
     </section>
 
     <!-- ===================================================================
-         07. CONTACT SECTION
+         CONTACT
          =================================================================== -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-index">06. Contact</span>
-          <h2 class="section-title">Let’s build something meaningful</h2>
-          <p class="section-subtitle">
-            Open to junior software engineering roles, fullstack projects, and ODK/data systems collaborations.
+        <div class="section-head reveal">
+          <span class="section-kicker">Contact</span>
+          <h2 class="section-title">Get in touch</h2>
+          <p class="section-lead">
+            Available for junior software engineering roles, fullstack projects, and data systems or ODK work.
           </p>
         </div>
 
-        <div class="contact-grid">
-          <form id="contact-form" class="glass-card contact-form-card reveal" novalidate>
-            <div class="form-group">
+        <div class="contact-layout">
+          <form id="contact-form" class="contact-form reveal" novalidate>
+            <div class="form-field">
               <label for="contact-name" class="form-label">Name</label>
               <input
                 type="text"
                 id="contact-name"
                 name="name"
-                class="form-control"
-                placeholder="Your full name"
+                class="form-input"
+                placeholder="Your name"
                 autocomplete="name"
                 required
               />
               <p id="error-name" class="field-error" role="alert"></p>
             </div>
 
-            <div class="form-group">
+            <div class="form-field">
               <label for="contact-email" class="form-label">Email</label>
               <input
                 type="email"
                 id="contact-email"
                 name="email"
-                class="form-control"
+                class="form-input"
                 placeholder="you@example.com"
                 autocomplete="email"
                 required
@@ -1955,13 +1554,13 @@
               <p id="error-email" class="field-error" role="alert"></p>
             </div>
 
-            <div class="form-group">
+            <div class="form-field">
               <label for="contact-message" class="form-label">Message</label>
               <textarea
                 id="contact-message"
                 name="message"
-                class="form-control"
-                placeholder="Tell me about your project, role, or data system need..."
+                class="form-input"
+                placeholder="Write a short note..."
                 required
               ></textarea>
               <p id="error-message" class="field-error" role="alert"></p>
@@ -1971,80 +1570,68 @@
             <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
           </form>
 
-          <aside class="glass-card contact-info-card reveal">
-            <div>
-              <h3 class="contact-info-title">Direct channels</h3>
-              <p style="color: var(--text-secondary); font-size: 0.94rem;">
-                Based in Mendong, Yaoundé, Cameroon and available for remote or on-site engineering teams.
-              </p>
+          <aside class="direct-channels reveal">
+            <h3>Direct links</h3>
+            <p>
+              Prefer email or social links? Reach out directly—I respond promptly in both English and French.
+            </p>
 
-              <ul class="contact-links">
-                <li class="contact-link-item">
-                  <a href="mailto:randynjikam84@gmail.com">
-                    <div>
-                      <span class="contact-link-label">Email</span>
-                      <span class="contact-link-sub" style="display:block;">randynjikam84@gmail.com</span>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-                <li class="contact-link-item">
-                  <a href="tel:+237671000453">
-                    <div>
-                      <span class="contact-link-label">Phone</span>
-                      <span class="contact-link-sub tabular" style="display:block;">+237 671 000 453</span>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-                <li class="contact-link-item">
-                  <a
-                    href="https://www.linkedin.com/in/randydan?utm_source=share_via&utm_content=profile&utm_medium=member_android"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    <div>
-                      <span class="contact-link-label">LinkedIn</span>
-                      <span class="contact-link-sub" style="display:block;">linkedin.com/in/randydan</span>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-                <li class="contact-link-item">
-                  <a href="https://github.com/Randydan" target="_blank" rel="noopener noreferrer">
-                    <div>
-                      <span class="contact-link-label">GitHub</span>
-                      <span class="contact-link-sub" style="display:block;">github.com/Randydan</span>
-                    </div>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </li>
-              </ul>
-            </div>
-
-            <div style="padding-top: 16px; border-top: 1px solid var(--border-subtle); font-size: 0.88rem; color: var(--text-muted);">
-              Languages: English (Fluent) · French (Proficient)
-            </div>
+            <ul class="channel-list">
+              <li>
+                <a href="mailto:randynjikam84@gmail.com">
+                  <div>
+                    <span class="channel-name">Email</span>
+                    <span class="channel-detail" style="display:block;">randynjikam84@gmail.com</span>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="tel:+237671000453">
+                  <div>
+                    <span class="channel-name">Phone</span>
+                    <span class="channel-detail tabular" style="display:block;">+237 671 000 453</span>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/randydan?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <div>
+                    <span class="channel-name">LinkedIn</span>
+                    <span class="channel-detail" style="display:block;">linkedin.com/in/randydan</span>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/Randydan" target="_blank" rel="noopener noreferrer">
+                  <div>
+                    <span class="channel-name">GitHub</span>
+                    <span class="channel-detail" style="display:block;">github.com/Randydan</span>
+                  </div>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </li>
+            </ul>
           </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- =====================================================================
-       08. FOOTER
-       ===================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <p class="footer-copy">
-        &copy; <span id="current-year">2026</span> Randydan Ejei Njikam. Built with vanilla HTML, CSS &amp; JavaScript.
+        &copy; <span id="current-year">2026</span> Randydan Ejei Njikam · Mendong, Yaoundé
       </p>
-      <a href="#hero" class="btn btn-secondary">Back to top ↑</a>
+      <a href="#intro" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
-
-  <!-- Accessible toast for CV placeholder feedback -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
@@ -2052,34 +1639,23 @@
 
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* -----------------------------------------------------------------------
-         1. LOADING CURTAIN & CURRENT YEAR
-         ----------------------------------------------------------------------- */
-      const loader = document.getElementById('loader');
+      /* Footer year */
       const yearEl = document.getElementById('current-year');
       if (yearEl) {
         yearEl.textContent = String(new Date().getFullYear());
       }
 
-      if (loader) {
-        if (prefersReducedMotion) {
-          loader.classList.add('hidden');
-        } else {
-          window.addEventListener('load', function () {
-            setTimeout(function () {
-              loader.classList.add('hidden');
-            }, 350);
-          });
-          // Fallback in case load already fired
-          setTimeout(function () {
-            loader.classList.add('hidden');
-          }, 900);
-        }
+      /* Support both Vite server paths (/assets/...) and local file:// opening (public/assets/...) */
+      if (window.location.protocol === 'file:') {
+        document.querySelectorAll('[data-asset-pdf]').forEach(function (link) {
+          link.setAttribute('href', 'public/assets/aistudio/Randydan_Njikam__1__6646328a.pdf');
+        });
+        document.querySelectorAll('[data-asset-img]').forEach(function (img) {
+          img.setAttribute('src', 'public/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png');
+        });
       }
 
-      /* -----------------------------------------------------------------------
-         2. MOBILE HAMBURGER MENU
-         ----------------------------------------------------------------------- */
+      /* Mobile menu toggle */
       const menuToggle = document.getElementById('menu-toggle');
       const mobileMenu = document.getElementById('mobile-menu');
 
@@ -2107,137 +1683,7 @@
         });
       }
 
-      /* -----------------------------------------------------------------------
-         3. HERO TYPING EFFECT
-         ----------------------------------------------------------------------- */
-      const typingOutput = document.getElementById('typing-output');
-      const phrases = [
-        'Fullstack Developer',
-        'Data Systems Engineer',
-        'ODK & Open-Source Enthusiast'
-      ];
-
-      if (typingOutput && !prefersReducedMotion) {
-        let phraseIndex = 0;
-        let charIndex = phrases[0].length;
-        let isDeleting = true;
-
-        function tickTyping() {
-          const current = phrases[phraseIndex];
-          if (isDeleting) {
-            charIndex--;
-            typingOutput.textContent = current.slice(0, charIndex);
-            if (charIndex === 0) {
-              isDeleting = false;
-              phraseIndex = (phraseIndex + 1) % phrases.length;
-              setTimeout(tickTyping, 320);
-              return;
-            }
-            setTimeout(tickTyping, 42);
-          } else {
-            charIndex++;
-            typingOutput.textContent = current.slice(0, charIndex);
-            if (charIndex === current.length) {
-              isDeleting = true;
-              setTimeout(tickTyping, 1750);
-              return;
-            }
-            setTimeout(tickTyping, 72);
-          }
-        }
-
-        setTimeout(tickTyping, 1600);
-      }
-
-      /* -----------------------------------------------------------------------
-         4. HERO PARTICLE NETWORK CANVAS
-         ----------------------------------------------------------------------- */
-      const canvas = document.getElementById('hero-canvas');
-      if (canvas && !prefersReducedMotion) {
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let animationFrameId = null;
-
-        function resizeCanvas() {
-          const rect = canvas.parentElement.getBoundingClientRect();
-          const dpr = Math.min(window.devicePixelRatio || 1, 2);
-          canvas.width = Math.floor(rect.width * dpr);
-          canvas.height = Math.floor(rect.height * dpr);
-          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-          const count = Math.min(68, Math.max(26, Math.floor(rect.width / 22)));
-          particles = Array.from({ length: count }, function () {
-            return {
-              x: Math.random() * rect.width,
-              y: Math.random() * rect.height,
-              vx: (Math.random() - 0.5) * 0.45,
-              vy: (Math.random() - 0.5) * 0.45,
-              r: Math.random() * 1.8 + 1.1,
-              violet: Math.random() > 0.65
-            };
-          });
-        }
-
-        function drawNetwork() {
-          const width = canvas.parentElement.clientWidth;
-          const height = canvas.parentElement.clientHeight;
-          ctx.clearRect(0, 0, width, height);
-
-          for (let i = 0; i < particles.length; i++) {
-            const p = particles[i];
-            p.x += p.vx;
-            p.y += p.vy;
-
-            if (p.x < 0 || p.x > width) p.vx *= -1;
-            if (p.y < 0 || p.y > height) p.vy *= -1;
-
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = p.violet ? 'rgba(138, 43, 226, 0.85)' : 'rgba(0, 240, 255, 0.85)';
-            ctx.fill();
-
-            for (let j = i + 1; j < particles.length; j++) {
-              const q = particles[j];
-              const dx = p.x - q.x;
-              const dy = p.y - q.y;
-              const dist = Math.hypot(dx, dy);
-              if (dist < 135) {
-                const alpha = (1 - dist / 135) * 0.25;
-                ctx.beginPath();
-                ctx.moveTo(p.x, p.y);
-                ctx.lineTo(q.x, q.y);
-                ctx.strokeStyle = p.violet || q.violet
-                  ? 'rgba(138, 43, 226, ' + alpha + ')'
-                  : 'rgba(0, 240, 255, ' + alpha + ')';
-                ctx.lineWidth = 1;
-                ctx.stroke();
-              }
-            }
-          }
-
-          animationFrameId = window.requestAnimationFrame(drawNetwork);
-        }
-
-        resizeCanvas();
-        drawNetwork();
-        window.addEventListener('resize', resizeCanvas);
-      }
-
-      /* -----------------------------------------------------------------------
-         5. CUSTOM CURSOR GLOW (Desktop pointer)
-         ----------------------------------------------------------------------- */
-      const cursorGlow = document.getElementById('cursor-glow');
-      if (cursorGlow && !prefersReducedMotion && window.matchMedia('(hover: hover)').matches) {
-        window.addEventListener('pointermove', function (event) {
-          cursorGlow.style.opacity = '1';
-          cursorGlow.style.left = event.clientX + 'px';
-          cursorGlow.style.top = event.clientY + 'px';
-        }, { passive: true });
-      }
-
-      /* -----------------------------------------------------------------------
-         6. SCROLL REVEAL & ACTIVE NAVBAR SECTION HIGHLIGHT (IntersectionObserver)
-         ----------------------------------------------------------------------- */
+      /* Gentle scroll reveal */
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window && !prefersReducedMotion) {
         const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -2247,7 +1693,7 @@
               observer.unobserve(entry.target);
             }
           });
-        }, { threshold: 0.14 });
+        }, { threshold: 0.1 });
 
         revealEls.forEach(function (el) {
           revealObserver.observe(el);
@@ -2258,6 +1704,7 @@
         });
       }
 
+      /* Active navbar link tracking */
       const sections = document.querySelectorAll('main section[id]');
       const navLinks = document.querySelectorAll('.nav-link');
 
@@ -2267,8 +1714,7 @@
             if (entry.isIntersecting) {
               const id = entry.target.getAttribute('id');
               navLinks.forEach(function (link) {
-                const isActive = link.getAttribute('href') === '#' + id;
-                link.classList.toggle('active', isActive);
+                link.classList.toggle('active', link.getAttribute('href') === '#' + id);
               });
             }
           });
@@ -2279,56 +1725,30 @@
         });
       }
 
-      /* -----------------------------------------------------------------------
-         7. INTERACTIVE SKILL & TIMELINE FILTERS
-         ----------------------------------------------------------------------- */
-      const skillFilterBtns = document.querySelectorAll('[data-skill-filter]');
-      const skillGroups = document.querySelectorAll('[data-skill-group]');
+      /* Experience & Education filter tabs */
+      const ledgerFilterBtns = document.querySelectorAll('[data-ledger-filter]');
+      const ledgerRows = document.querySelectorAll('.ledger-row');
 
-      skillFilterBtns.forEach(function (btn) {
+      ledgerFilterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          const selected = btn.getAttribute('data-skill-filter');
-          skillFilterBtns.forEach(function (b) {
+          const selected = btn.getAttribute('data-ledger-filter');
+          ledgerFilterBtns.forEach(function (b) {
             const active = b === btn;
             b.classList.toggle('active', active);
             b.setAttribute('aria-selected', String(active));
           });
 
-          skillGroups.forEach(function (group) {
-            const matches = selected === 'all' || group.getAttribute('data-skill-group') === selected;
-            group.classList.toggle('hidden-group', !matches);
+          ledgerRows.forEach(function (row) {
+            const matches = selected === 'all' || row.getAttribute('data-category') === selected;
+            row.classList.toggle('hidden-row', !matches);
             if (matches) {
-              group.classList.add('is-visible');
+              row.classList.add('is-visible');
             }
           });
         });
       });
 
-      const timelineFilterBtns = document.querySelectorAll('[data-timeline-filter]');
-      const timelineItems = document.querySelectorAll('.timeline-item');
-
-      timelineFilterBtns.forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const selected = btn.getAttribute('data-timeline-filter');
-          timelineFilterBtns.forEach(function (b) {
-            const active = b === btn;
-            b.classList.toggle('active', active);
-            b.setAttribute('aria-selected', String(active));
-          });
-
-          timelineItems.forEach(function (item) {
-            const matches = selected === 'all' || item.getAttribute('data-category') === selected;
-            item.classList.toggle('hidden-item', !matches);
-            if (matches) {
-              item.classList.add('is-visible');
-            }
-          });
-        });
-      });
-
-      /* -----------------------------------------------------------------------
-         8. CONTACT FORM CLIENT-SIDE VALIDATION
-         ----------------------------------------------------------------------- */
+      /* Contact form validation */
       const contactForm = document.getElementById('contact-form');
       const nameInput = document.getElementById('contact-name');
       const emailInput = document.getElementById('contact-email');
@@ -2377,43 +1797,29 @@
 
           if (!valid) {
             formStatus.className = 'form-status error';
-            formStatus.textContent = 'Please fix the highlighted fields before sending.';
+            formStatus.textContent = 'Please check the highlighted fields above.';
             return;
           }
 
-          // Success feedback (for a static HTML file, pair with Formspree/Web3Forms or mailto)
+          const mailtoSubject = encodeURIComponent('Portfolio inquiry from ' + nameVal);
+          const mailtoBody = encodeURIComponent(
+            'Name: ' + nameVal + '\nEmail: ' + emailVal + '\n\n' + messageVal
+          );
+
           formStatus.className = 'form-status success';
-          formStatus.textContent =
-            'Thank you, ' +
-            nameVal +
-            '! Your message has been validated. To email me directly right now, reach out at randynjikam84@gmail.com.';
+          formStatus.textContent = 'Thanks, ' + nameVal + '. Your message looks good—';
+          const mailLink = document.createElement('a');
+          mailLink.href = 'mailto:randynjikam84@gmail.com?subject=' + mailtoSubject + '&body=' + mailtoBody;
+          mailLink.textContent = 'open it in your email app';
+          mailLink.style.textDecoration = 'underline';
+          mailLink.style.color = 'inherit';
+          mailLink.style.fontWeight = '600';
+          formStatus.appendChild(mailLink);
+          formStatus.appendChild(document.createTextNode(' or write directly to randynjikam84@gmail.com.'));
+
           contactForm.reset();
         });
       }
-
-      /* -----------------------------------------------------------------------
-         9. DOWNLOAD CV FEEDBACK HANDLER
-         ----------------------------------------------------------------------- */
-      const toast = document.getElementById('toast');
-      let toastTimer = null;
-
-      function showToast(text) {
-        if (!toast) return;
-        toast.textContent = text;
-        toast.classList.add('visible');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toast.classList.remove('visible');
-        }, 4200);
-      }
-
-      [document.getElementById('cv-download-btn'), document.getElementById('cv-download-mobile')].forEach(function (el) {
-        if (!el) return;
-        el.addEventListener('click', function () {
-          closeMobileMenu();
-          showToast('Opening Randydan Ejei Njikam CV (PDF)...');
-        });
-      });
     })();
   </script>
 </body>
