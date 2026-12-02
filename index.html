@@ -519,7 +519,7 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: 50% 6%;
+      object-position: 50% 20%;
       transition: transform 0.35s var(--ease);
     }
 
@@ -1093,14 +1093,37 @@
     }
 
     .back-to-top {
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      padding-block: 6px;
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 70;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 0.2s var(--ease), visibility 0.2s var(--ease), transform 0.2s var(--ease), border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     .back-to-top:hover {
+      background: var(--bg-surface-alt);
+      border-color: var(--accent);
       color: var(--accent);
+      transform: translateY(-2px);
     }
 
     /* =========================================================================
@@ -1131,10 +1154,13 @@
 
       .btn:hover,
       .project-card:hover,
+      .back-to-top,
+      .back-to-top:hover,
       .portrait-frame:hover .portrait-img,
       .project-link:hover span[aria-hidden="true"],
       .channel-list li a:hover span[aria-hidden="true"] {
         transform: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -1238,12 +1264,12 @@
           <div class="portrait-wrap">
             <div class="portrait-frame">
               <img
-                src="/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png"
+                src="/assets/aistudio/WhatsApp_Image_2026-12-02_at_11.16.44_a0cf9d95.jpeg"
                 alt="Portrait of Randydan Ejei Njikam"
                 class="portrait-img"
                 data-asset-img
                 referrerpolicy="no-referrer"
-                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='public/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
+                onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='public/assets/aistudio/WhatsApp_Image_2026-12-02_at_11.16.44_a0cf9d95.jpeg';}else{this.style.display='none';this.nextElementSibling.style.display='flex';}"
               />
               <div class="portrait-fallback" role="img" aria-label="Portrait fallback for Randydan Ejei Njikam">
                 <span>Randydan Ejei Njikam</span>
@@ -1760,9 +1786,14 @@
       <p class="footer-copy">
         &copy; <span id="current-year">2026</span> Randydan Ejei Njikam · Mendong, Yaoundé
       </p>
-      <a href="#intro" class="back-to-top">Back to top ↑</a>
     </div>
   </footer>
+
+  <a href="#intro" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </a>
 
   <script>
     (function () {
@@ -1782,7 +1813,7 @@
           link.setAttribute('href', 'public/assets/aistudio/Randydan_Njikam__1__6646328a.pdf');
         });
         document.querySelectorAll('[data-asset-img]').forEach(function (img) {
-          img.setAttribute('src', 'public/assets/aistudio/Confident_Gentleman_in_Textured_Overcoat_b2b1db2a.png');
+          img.setAttribute('src', 'public/assets/aistudio/WhatsApp_Image_2026-12-02_at_11.16.44_a0cf9d95.jpeg');
         });
       }
 
@@ -1814,13 +1845,20 @@
         });
       }
 
-      /* Subtle header shadow on scroll */
+      /* Subtle header shadow & floating back-to-top visibility on scroll */
       const siteHeader = document.querySelector('.site-header');
-      if (siteHeader) {
-        window.addEventListener('scroll', function () {
-          siteHeader.classList.toggle('scrolled', window.scrollY > 12);
-        }, { passive: true });
+      const backToTopBtn = document.getElementById('back-to-top');
+      function updateScrollUI() {
+        const y = window.scrollY;
+        if (siteHeader) {
+          siteHeader.classList.toggle('scrolled', y > 12);
+        }
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle('visible', y > 320);
+        }
       }
+      window.addEventListener('scroll', updateScrollUI, { passive: true });
+      updateScrollUI();
 
       /* Hero typing animation */
       const typingOutput = document.getElementById('typing-output');
