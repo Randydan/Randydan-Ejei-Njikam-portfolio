@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Randydan Ejei Njikam — Software Engineer &amp; Data Systems</title>
+  <title>Randydan Ejei Njikam</title>
   <meta
     name="description"
-    content="Portfolio of Randydan Ejei Njikam — Junior Software Engineer, Fullstack Developer, and Data Systems &amp; ODK Specialist based in Yaoundé, Cameroon."
+    content="Portfolio of Randydan Ejei Njikam  Junior Software Engineer, Fullstack Developer, and Data Systems &amp; ODK Specialist based in Yaoundé, Cameroon."
   />
-  <meta property="og:title" content="Randydan Ejei Njikam — Software Engineer &amp; Data Systems" />
+  <meta property="og:title" content="Randydan Ejei Njikam  Software Engineer &amp; Data Systems" />
   <meta
     property="og:description"
     content="Junior Software Engineer building fullstack web applications, SQL backends, and ODK / REDCap field data workflows."
@@ -16,11 +16,11 @@
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
 
-  <!-- Editorial Typography: Fraunces (headings), Plus Jakarta Sans (body), JetBrains Mono (dates/numbers) -->
+  <!-- Typography: Montserrat (headings & body), JetBrains Mono (dates/numbers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Montserrat:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
 
@@ -48,8 +48,8 @@
       --danger: #f87171;
       --success: #4ade80;
 
-      --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-sans: 'Montserrat', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
       --radius-sm: 6px;
@@ -170,11 +170,33 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Subtle reveal on scroll */
+    /* Subtle reveal on scroll & entrance keyframes */
+    @keyframes fadeUpIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInRow {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .reveal {
       opacity: 0;
       transform: translateY(14px);
-      transition: opacity 0.45s var(--ease), transform 0.45s var(--ease);
+      transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
     }
 
     .reveal.is-visible {
@@ -236,6 +258,11 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-hairline);
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
     }
 
     .nav-container {
@@ -270,8 +297,21 @@
       white-space: nowrap;
       flex-shrink: 0;
       padding-block: 4px;
-      border-bottom: 1.5px solid transparent;
-      transition: color 0.16s ease, border-color 0.16s ease;
+      position: relative;
+      transition: color 0.16s ease;
+    }
+
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.2s var(--ease);
     }
 
     .nav-link:hover,
@@ -281,7 +321,11 @@
 
     .nav-link.active {
       color: var(--accent);
-      border-bottom-color: var(--accent);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
     }
 
     .nav-actions {
@@ -383,6 +427,7 @@
       color: var(--accent);
       font-weight: 500;
       margin-bottom: 14px;
+      animation: fadeUpIn 0.5s var(--ease) both;
     }
 
     .hero-title {
@@ -393,7 +438,37 @@
       color: var(--text-primary);
       letter-spacing: -0.02em;
       text-wrap: balance;
-      margin-bottom: 20px;
+      margin-bottom: 14px;
+      animation: fadeUpIn 0.55s var(--ease) 0.06s both;
+    }
+
+    .hero-typing-row {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 600;
+      color: var(--text-primary);
+      min-height: 2rem;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 18px;
+      animation: fadeUpIn 0.55s var(--ease) 0.1s both;
+    }
+
+    .typing-text {
+      color: var(--accent);
+    }
+
+    .typing-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1.15em;
+      background-color: var(--accent);
+      animation: blinkCursor 0.9s steps(2, start) infinite;
+    }
+
+    @keyframes blinkCursor {
+      to { opacity: 0; }
     }
 
     .hero-bio {
@@ -401,18 +476,21 @@
       color: var(--text-secondary);
       max-width: 60ch;
       margin-bottom: 14px;
+      animation: fadeUpIn 0.55s var(--ease) 0.14s both;
     }
 
     .hero-meta {
       font-size: 0.9rem;
       color: var(--text-muted);
       margin-bottom: 28px;
+      animation: fadeUpIn 0.55s var(--ease) 0.16s both;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 14px;
+      animation: fadeUpIn 0.55s var(--ease) 0.2s both;
     }
 
     /* Portrait Photo Card */
@@ -420,6 +498,7 @@
       width: 100%;
       max-width: 340px;
       margin-inline: auto;
+      animation: fadeUpIn 0.6s var(--ease) 0.14s both;
     }
 
     .portrait-frame {
@@ -429,6 +508,11 @@
       background: var(--bg-surface);
       border: 1px solid var(--border-hairline);
       position: relative;
+      transition: border-color 0.2s ease;
+    }
+
+    .portrait-frame:hover {
+      border-color: var(--border-strong);
     }
 
     .portrait-img {
@@ -436,6 +520,11 @@
       height: 100%;
       object-fit: cover;
       object-position: 50% 6%;
+      transition: transform 0.35s var(--ease);
+    }
+
+    .portrait-frame:hover .portrait-img {
+      transform: scale(1.02);
     }
 
     .portrait-fallback {
@@ -646,9 +735,18 @@
       transition: color 0.16s ease, border-color 0.16s ease;
     }
 
+    .project-link span[aria-hidden="true"] {
+      display: inline-block;
+      transition: transform 0.18s var(--ease);
+    }
+
     .project-link:hover {
       color: var(--accent);
       border-color: var(--accent);
+    }
+
+    .project-link:hover span[aria-hidden="true"] {
+      transform: translateX(3px);
     }
 
     /* =========================================================================
@@ -707,6 +805,10 @@
 
     .ledger-row.hidden-row {
       display: none;
+    }
+
+    .ledger-row.is-filtering {
+      animation: fadeInRow 0.24s var(--ease) both;
     }
 
     @media (min-width: 720px) {
@@ -949,6 +1051,15 @@
       color: var(--accent);
     }
 
+    .channel-list li a span[aria-hidden="true"] {
+      display: inline-block;
+      transition: transform 0.18s var(--ease);
+    }
+
+    .channel-list li a:hover span[aria-hidden="true"] {
+      transform: translateX(3px);
+    }
+
     .channel-name {
       font-weight: 600;
       color: var(--text-primary);
@@ -1000,6 +1111,18 @@
         scroll-behavior: auto;
       }
 
+      .hero-eyebrow,
+      .hero-title,
+      .hero-typing-row,
+      .hero-bio,
+      .hero-meta,
+      .hero-actions,
+      .portrait-wrap,
+      .typing-cursor,
+      .ledger-row.is-filtering {
+        animation: none !important;
+      }
+
       .reveal {
         opacity: 1 !important;
         transform: none !important;
@@ -1007,7 +1130,10 @@
       }
 
       .btn:hover,
-      .project-card:hover {
+      .project-card:hover,
+      .portrait-frame:hover .portrait-img,
+      .project-link:hover span[aria-hidden="true"],
+      .channel-list li a:hover span[aria-hidden="true"] {
         transform: none !important;
       }
     }
@@ -1092,6 +1218,11 @@
           <div>
             <p class="hero-eyebrow">Junior Software Engineer · Fullstack &amp; ODK Data Systems</p>
             <h1 class="hero-title">Hi, I’m Randydan Ejei Njikam.</h1>
+            <div class="hero-typing-row" aria-live="polite">
+              <span>I work as a</span>
+              <span id="typing-output" class="typing-text">Fullstack Developer</span>
+              <span class="typing-cursor" aria-hidden="true"></span>
+            </div>
             <p class="hero-bio">
               I build web applications, database backends, and digital data collection workflows. Based in Mendong, Yaoundé, I focus on practical software and open-source tools like ODK that support health research, education, and humanitarian work.
             </p>
@@ -1124,19 +1255,19 @@
 
         <div class="metrics-strip reveal">
           <div>
-            <div class="metric-value">3</div>
+            <div class="metric-value" data-count-to="3" data-suffix="">3</div>
             <div class="metric-label">Software development roles &amp; internships</div>
           </div>
           <div>
-            <div class="metric-value">10,000+</div>
+            <div class="metric-value" data-count-to="10000" data-suffix="+">10,000+</div>
             <div class="metric-label">Records processed &amp; verified monthly</div>
           </div>
           <div>
-            <div class="metric-value">99%</div>
+            <div class="metric-value" data-count-to="99" data-suffix="%">99%</div>
             <div class="metric-label">Data accuracy across audited records</div>
           </div>
           <div>
-            <div class="metric-value">40%</div>
+            <div class="metric-value" data-count-to="40" data-suffix="%">40%</div>
             <div class="metric-label">Reduction in manual school paperwork</div>
           </div>
         </div>
@@ -1159,7 +1290,7 @@
               I am a Junior Software Engineer with hands-on experience across fullstack web development, SQL optimization, and digital transformation projects. Whether building a school management platform in Angular and C# or maintaining high-volume datasets, I care about software that stays reliable under everyday use.
             </p>
             <p>
-              Alongside application development, I work closely with electronic data capture systems—deploying ODK Central and REDCap on Linux servers, authoring validated XLSForms, and designing Excel pipelines that save teams hours of repetitive manual work.
+              Alongside application development, I work closely with electronic data capture systems, deploying ODK Central and REDCap on Linux servers, authoring validated XLSForms, and designing Excel pipelines that save teams hours of repetitive manual work.
             </p>
           </div>
 
@@ -1683,7 +1814,104 @@
         });
       }
 
-      /* Gentle scroll reveal */
+      /* Subtle header shadow on scroll */
+      const siteHeader = document.querySelector('.site-header');
+      if (siteHeader) {
+        window.addEventListener('scroll', function () {
+          siteHeader.classList.toggle('scrolled', window.scrollY > 12);
+        }, { passive: true });
+      }
+
+      /* Hero typing animation */
+      const typingOutput = document.getElementById('typing-output');
+      const typingPhrases = [
+        'Fullstack Developer',
+        'Data Systems Engineer',
+        'ODK & Open-Source Enthusiast'
+      ];
+
+      if (typingOutput && !prefersReducedMotion) {
+        let phraseIndex = 0;
+        let charIndex = typingPhrases[0].length;
+        let isDeleting = true;
+
+        function tickTyping() {
+          const current = typingPhrases[phraseIndex];
+          if (isDeleting) {
+            charIndex--;
+            typingOutput.textContent = current.slice(0, charIndex);
+            if (charIndex === 0) {
+              isDeleting = false;
+              phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+              setTimeout(tickTyping, 320);
+              return;
+            }
+            setTimeout(tickTyping, 42);
+          } else {
+            charIndex++;
+            typingOutput.textContent = current.slice(0, charIndex);
+            if (charIndex === current.length) {
+              isDeleting = true;
+              setTimeout(tickTyping, 1800);
+              return;
+            }
+            setTimeout(tickTyping, 72);
+          }
+        }
+
+        setTimeout(tickTyping, 1600);
+      }
+
+      /* Animated metric count-up */
+      function animateMetric(el) {
+        const target = Number(el.getAttribute('data-count-to'));
+        const suffix = el.getAttribute('data-suffix') || '';
+        if (!target || prefersReducedMotion) {
+          el.textContent = target.toLocaleString('en-US') + suffix;
+          return;
+        }
+
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function updateCount(now) {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          const currentVal = Math.round(eased * target);
+          el.textContent = currentVal.toLocaleString('en-US') + suffix;
+          if (progress < 1) {
+            window.requestAnimationFrame(updateCount);
+          }
+        }
+
+        window.requestAnimationFrame(updateCount);
+      }
+
+      const metricsStrip = document.querySelector('.metrics-strip');
+      const metricValues = document.querySelectorAll('.metric-value[data-count-to]');
+      if (metricsStrip && metricValues.length) {
+        if ('IntersectionObserver' in window && !prefersReducedMotion) {
+          const metricsObserver = new IntersectionObserver(function (entries, observer) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                metricValues.forEach(animateMetric);
+                observer.unobserve(entry.target);
+              }
+            });
+          }, { threshold: 0.25 });
+          metricsObserver.observe(metricsStrip);
+        } else {
+          metricValues.forEach(animateMetric);
+        }
+      }
+
+      /* Gentle scroll reveal with subtle card stagger */
+      const projectCards = document.querySelectorAll('.projects-grid .project-card.reveal');
+      projectCards.forEach(function (card, index) {
+        card.style.transitionDelay = (index % 3) * 65 + 'ms';
+      });
+
       const revealEls = document.querySelectorAll('.reveal');
       if ('IntersectionObserver' in window && !prefersReducedMotion) {
         const revealObserver = new IntersectionObserver(function (entries, observer) {
@@ -1741,8 +1969,11 @@
           ledgerRows.forEach(function (row) {
             const matches = selected === 'all' || row.getAttribute('data-category') === selected;
             row.classList.toggle('hidden-row', !matches);
+            row.classList.remove('is-filtering');
             if (matches) {
               row.classList.add('is-visible');
+              void row.offsetWidth;
+              row.classList.add('is-filtering');
             }
           });
         });
